@@ -1,6 +1,6 @@
 ﻿name: mediasfu_mediasoup_client
 description: "Maintained mediasoup client for Flutter with current flutter_webrtc support, Unified Plan, simulcast, data channels, and a MediaSFU upgrade path."
-version: 0.1.5
+version: 0.1.6
 license: MIT
 homepage: https://www.mediasfu.com/
 repository: https://github.com/MediaSFU/mediasfu_mediasoup_client

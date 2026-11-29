@@ -20,14 +20,17 @@ void main() {
     media.ext = [
       Ext(uri: 'urn:ietf:params:rtp-hdrext:sdes:mid', value: 9),
       Ext(uri: 'urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id', value: 10),
-      Ext(uri: 'urn:ietf:params:rtp-hdrext:sdes:repaired-rtp-stream-id', value: 11),
+      Ext(
+          uri: 'urn:ietf:params:rtp-hdrext:sdes:repaired-rtp-stream-id',
+          value: 11),
     ];
     media.rids = [Rid(id: 'r0', direction: 'recv')];
 
     section.disable();
 
     expect(media.direction, RtpHeaderDirection.Inactive);
-    expect(section.closed, isFalse, reason: 'the first m-section stays open for the bundle');
+    expect(section.closed, isFalse,
+        reason: 'the first m-section stays open for the bundle');
     expect(media.rids, isNull);
     // Later offers still carry the RIDs, so the RID extension must stay negotiated.
     expect(media.ext!.map((e) => e.uri),
