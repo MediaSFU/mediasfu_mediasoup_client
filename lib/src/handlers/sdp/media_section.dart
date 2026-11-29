@@ -911,10 +911,17 @@ abstract class MediaSection {
 
   bool get closed => _mediaObject.port == 0;
 
+  /// Used for the first m-section, which is never closed (closing it would break the bundle).
+  ///
+  /// The header extensions stay. Once a transceiver has sent, WebRTC keeps its RIDs and
+  /// simulcast in every later offer, but offers only the extensions the last answer kept. If the
+  /// answer dropped them, the RID extension goes missing and every later setLocalDescription on
+  /// the transport fails ("negotiates simulcast but does not negotiate the RID RTP header
+  /// extension"). So a camera that was the first producer and was turned off could never be
+  /// turned back on, and nothing else on that transport could start or stop either.
   void disable() {
     _mediaObject.direction = RtpHeaderDirection.Inactive;
 
-    _mediaObject.ext = null;
     _mediaObject.ssrcs = null;
     _mediaObject.ssrcGroups = null;
     _mediaObject.simulcast = null;
