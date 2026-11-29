@@ -502,8 +502,15 @@ class Ortc {
 
           // If strict matching check profile-level-id.
           if (strict) {
-            if (!H264Utils.isSameProfile(
-                aCodec.parameters, bCodec.parameters)) {
+            // h264_profile_level_id 0.2.0 throws on a malformed
+            // profile-level-id where 0.2.1 returns no match; treat both as
+            // not the same profile.
+            try {
+              if (!H264Utils.isSameProfile(
+                  aCodec.parameters, bCodec.parameters)) {
+                return false;
+              }
+            } catch (error) {
               return false;
             }
 

@@ -1,4 +1,8 @@
-﻿## 0.1.6
+﻿## 0.1.7
+
+* Accept `h264_profile_level_id` 0.2.0 as well as 0.2.1. Version 0.2.1 depends on the `test` package, which conflicts with some app dev dependencies (for example `hive_generator`), so `flutter pub get` failed for those apps. A malformed H.264 `profile-level-id` is treated as no match with either version.
+
+## 0.1.6
 
 * Add `ProducerOptions.onRtpSender` and `ConsumerOptions.onRtpReceiver`, ported from mediasoup-client. Both run before negotiation, so an app can attach a frame transformer (for example for end-to-end encryption) before any frame is sent or received (#12).
 * Keep the header extensions when the first m-section is disabled. Previously, after the first producer on a transport (often the camera) was closed, every later offer on that transport failed with simulcast negotiated without the RID extension, so the camera could not be turned back on and other producers on the transport could not start or stop.
